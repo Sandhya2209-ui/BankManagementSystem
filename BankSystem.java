@@ -48,4 +48,16 @@ public void depositMoney(int accountNumber, double amount) {
         System.out.println("Account not found!");
     }
 }
+
+// Display account details
+public void displayAccount(int accountNumber) {
+
+    BankAccount account = findAccount(accountNumber);
+
+    if (account != null) {
+        account.displayDetails();
+    } else {
+        System.out.println("Account not found!");
+    }
+}
 }
