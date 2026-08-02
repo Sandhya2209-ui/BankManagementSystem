@@ -11,15 +11,19 @@ public class BankSystem {
     // Create a new account
     public void createAccount(int accountNumber, String accountHolder, double balance) {
 
-        BankAccount account = new BankAccount(accountNumber, accountHolder, balance);
-
-        accounts.add(account);
-
-        System.out.println("Account created successfully!");
+    if (findAccount(accountNumber) != null) {
+        System.out.println("Account already exists!");
+        return;
     }
 
+    BankAccount account = new BankAccount(accountNumber, accountHolder, balance);
+    accounts.add(account);
+
+    System.out.println("Account created successfully!");
+}
+
     // Search account by account number
-    public BankAccount findAccount(int accountNumber) {
+    public BankAccount findAccount(int accountNumber) { 
 
         for (BankAccount account : accounts) {
 
@@ -31,4 +35,17 @@ public class BankSystem {
 
         return null;
     }
+
+
+// Deposit money into an account
+public void depositMoney(int accountNumber, double amount) {
+
+    BankAccount account = findAccount(accountNumber);
+
+    if (account != null) {
+        account.deposit(amount);
+    } else {
+        System.out.println("Account not found!");
+    }
+}
 }
