@@ -1,7 +1,7 @@
 public class BankAccount {
 
-    private int accountNumber;
-    private String accountHolder;
+   final private int accountNumber;
+   final private String accountHolder;
     private double balance;
 
     public BankAccount(int accountNumber, String accountHolder, double balance) {
