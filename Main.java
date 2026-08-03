@@ -15,8 +15,9 @@ public class Main {
             System.out.println("1. Create Account");
             System.out.println("2. Deposit Money");
             System.out.println("3. Withdraw Money");
-            System.out.println("4. Display Account Details");
-            System.out.println("5. Exit");
+            System.out.println("4. Transfer Money");
+            System.out.println("5. Display Account Details");
+            System.out.println("6. Exit");
             System.out.print("Enter your choice: ");
 
             choice = sc.nextInt();
@@ -62,8 +63,21 @@ public class Main {
                     bank.withdrawMoney(withdrawAcc, withdrawAmount);
                     break;
 
-
                 case 4:
+                    System.out.println("Enter sender account number: ");
+                    int fromAcc = sc.nextInt();
+
+                    System.out.println("Enter receiver account number: ");
+                    int toAcc = sc.nextInt();
+
+                    System.out.println("Enter amount to transfer: ");
+                    double transferAmount = sc.nextDouble();
+
+                    bank.transferMoney(fromAcc , toAcc, transferAmount);
+                    break;
+
+
+                case 5:
 
                     System.out.print("Enter Account Number: ");
                     int displayAcc = sc.nextInt();
@@ -73,7 +87,7 @@ public class Main {
                     break;
 
                 
-                case 5:
+                case 6:
                     System.out.println("Thank you for using Bank Management System!");
                     break;
 
@@ -81,7 +95,7 @@ public class Main {
                     System.out.println("Invalid Choice!");
             }
 
-        } while (choice != 5);
+        } while (choice != 6);
 
         sc.close();
     }

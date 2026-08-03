@@ -60,6 +60,31 @@ public void withdrawMoney(int accountNumber, double amount) {
     }
 }
 
+public void transferMoney(int fromAccount,int toAccount,double amount){
+    BankAccount sender = findAccount(fromAccount);
+    BankAccount receiver = findAccount(toAccount);
+
+    if(sender == null || receiver == null) {
+        System.out.println("One or Both accounts not found");
+        return;
+    }
+
+    if(amount <= 0) {
+        System.out.println("Invalid transfer amount");
+        return;
+    }
+
+    if(sender.getBalance() < amount){
+        System.out.println("Insufficient Balance!");
+        return;
+    }
+    sender.withdraw(amount);
+    receiver.deposit(amount);
+
+    System.out.println("Money transferred successfully!");
+}
+
+
 // Display account details
 public void displayAccount(int accountNumber) {
 
