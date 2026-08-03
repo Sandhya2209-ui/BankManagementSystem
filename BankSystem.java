@@ -108,5 +108,14 @@ public void displayAccount(int accountNumber) {
         System.out.println("Account not found!");
     }
 }
-
+//Delete Account
+public void deleteAccount(int accountNumber){
+    BankAccount account = findAccount(accountNumber);
+    if(account == null) {
+        System.out.println("Account not found");
+        return;
+    }
+    accounts.remove(account);
+    System.out.println("Account deleted successfully!");
+}
 }
