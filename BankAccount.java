@@ -37,10 +37,10 @@ public class BankAccount {
     }
 
     public void displayDetails() {
-        System.out.println("---------------------------");
+        System.out.println("\n----- Account Details -----");
         System.out.println("Account Number : " + accountNumber);
         System.out.println("Account Holder : " + accountHolder);
-        System.out.println("Balance        : ₹" + balance);
-        System.out.println("---------------------------");
+        System.out.println("Balance         : ₹" + balance);
     }
+    
 }
