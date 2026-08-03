@@ -84,6 +84,18 @@ public void transferMoney(int fromAccount,int toAccount,double amount){
     System.out.println("Money transferred successfully!");
 }
 
+public void displayAllAccounts() {
+    if(accounts.isEmpty()){
+        System.out.println("No accounts found!");
+        return;
+    }
+    System.out.println("\n===== ALL ACCOUNTS =====");
+    for(BankAccount account : accounts){
+        account.displayDetails();
+        System.out.println("----------------------");
+    }
+}
+
 
 // Display account details
 public void displayAccount(int accountNumber) {
