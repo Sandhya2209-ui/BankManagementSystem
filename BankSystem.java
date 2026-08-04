@@ -78,8 +78,14 @@ public void transferMoney(int fromAccount,int toAccount,double amount){
         System.out.println("Insufficient Balance!");
         return;
     }
-    sender.withdraw(amount);
-    receiver.deposit(amount);
+    sender.withdraw(amount, false);
+    receiver.deposit(amount, false);
+
+    sender.addTransaction("Transferred ₹" + amount +
+        " to Account " + toAccount);
+
+    receiver.addTransaction("Received ₹" + amount +
+        " from Account " + fromAccount);
 
     System.out.println("Money transferred successfully!");
 }
@@ -118,4 +124,16 @@ public void deleteAccount(int accountNumber){
     accounts.remove(account);
     System.out.println("Account deleted successfully!");
 }
+public void viewTransactionHistory(int accountNumber) {
+
+    BankAccount account = findAccount(accountNumber);
+
+    if (account == null) {
+        System.out.println("Account not found!");
+        return;
+    }
+
+    account.displayTransactionHistory();
+}
+
 }

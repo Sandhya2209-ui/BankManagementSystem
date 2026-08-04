@@ -19,7 +19,8 @@ public class Main {
             System.out.println("5. Display Account Details");
             System.out.println("6. View All Accounts");
             System.out.println("7. Delete Account");
-            System.out.println("8. Exit");
+            System.out.println("8. View Transaction History");
+            System.out.println("9. Exit");
             System.out.print("Enter your choice: ");
 
             choice = sc.nextInt();
@@ -103,14 +104,21 @@ public class Main {
 
                 
                 case 8:
-                    System.out.println("Thank you for using Bank Management System!");
+                    System.out.print("Enter Account Number: ");
+                    accountNumber = sc.nextInt();
+
+                    bank.viewTransactionHistory(accountNumber);
                     break;
+
+                case 9:
+                    System.out.println("Thank you for using Bank Management System!");
+                    return;
 
                 default:
                     System.out.println("Invalid Choice!");
             }
 
-        } while (choice != 8);
+        } while (choice != 9);
 
         sc.close();
     }
