@@ -16,14 +16,15 @@ public class BankSystem {
     }
 
     // Create a new account
-    public void createAccount(int accountNumber, String accountHolder, double balance) {
+    public void createAccount(int accountNumber, String accountHolder, double balance,int pin) {
 
     if (findAccount(accountNumber) != null) {
         System.out.println("Account already exists!");
         return;
     }
 
-    BankAccount account = new BankAccount(accountNumber, accountHolder, balance);
+    BankAccount account =
+    new BankAccount(accountNumber, accountHolder, balance, pin);
     accounts.add(account);
     saveAccountsToFile();
 System.out.println("Account created successfully!");
@@ -56,18 +57,23 @@ public void depositMoney(int accountNumber, double amount) {
     }
 }
 
-public void withdrawMoney(int accountNumber, double amount) {
+public void withdrawMoney(int accountNumber,int pin, double amount) {
 
     BankAccount account = findAccount(accountNumber);
 
-    if (account != null) {
-        account.withdraw(amount);
-    } else {
-        System.out.println("Account not found!");
-    }
+    if (account == null) {
+    System.out.println("Account not found!");
+    return;
 }
 
-public void transferMoney(int fromAccount,int toAccount,double amount){
+if (!account.validatePin(pin)) {
+    System.out.println("Invalid PIN!");
+    return;
+}
+account.withdraw(amount);
+saveAccountsToFile();
+}
+public void transferMoney(int fromAccount,int pin,int toAccount,double amount){
     BankAccount sender = findAccount(fromAccount);
     BankAccount receiver = findAccount(toAccount);
 
@@ -75,6 +81,10 @@ public void transferMoney(int fromAccount,int toAccount,double amount){
         System.out.println("One or Both accounts not found");
         return;
     }
+    if (!sender.validatePin(pin)) {
+    System.out.println("Invalid PIN!");
+    return;
+}
 
     if(amount <= 0) {
         System.out.println("Invalid transfer amount");
@@ -94,7 +104,8 @@ public void transferMoney(int fromAccount,int toAccount,double amount){
     receiver.addTransaction("Received ₹" + amount +
         " from Account " + fromAccount);
 
-    System.out.println("Money transferred successfully!");
+   saveAccountsToFile();
+   System.out.println("Money transferred successfully!");
 }
 
 public void displayAllAccounts() {
@@ -122,13 +133,18 @@ public void displayAccount(int accountNumber) {
     }
 }
 //Delete Account
-public void deleteAccount(int accountNumber){
+public void deleteAccount(int accountNumber,int pin){
     BankAccount account = findAccount(accountNumber);
     if(account == null) {
         System.out.println("Account not found");
         return;
     }
+    if (!account.validatePin(pin)) {
+    System.out.println("Invalid PIN!");
+    return;
+}
     accounts.remove(account);
+    saveAccountsToFile();
     System.out.println("Account deleted successfully!");
 }
 public void viewTransactionHistory(int accountNumber) {
@@ -151,7 +167,8 @@ public void saveAccountsToFile() {
             writer.write(
                     account.getAccountNumber() + "," +
                     account.getAccountHolder() + "," +
-                    account.getBalance()
+                    account.getBalance() + "," +
+                    account.getPin()
             );
 
             writer.newLine();
@@ -163,7 +180,7 @@ public void saveAccountsToFile() {
         System.out.println("Error saving accounts: " + e.getMessage());
     }
 }
-public void loadAccountsFromFile() {
+private void loadAccountsFromFile() {
 
     try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
 
@@ -176,8 +193,9 @@ public void loadAccountsFromFile() {
             int accountNumber = Integer.parseInt(data[0]);
             String accountHolder = data[1];
             double balance = Double.parseDouble(data[2]);
+            int pin = Integer.parseInt(data[3]);
 
-            BankAccount account = new BankAccount(accountNumber, accountHolder, balance);
+            BankAccount account = new BankAccount(accountNumber, accountHolder, balance,pin);
             accounts.add(account);
         }
 

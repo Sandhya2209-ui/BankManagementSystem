@@ -24,6 +24,7 @@ public class Main {
             System.out.print("Enter your choice: ");
 
             choice = sc.nextInt();
+            
 
             switch (choice) {
 
@@ -39,7 +40,10 @@ public class Main {
                     System.out.print("Enter Initial Balance: ");
                     double balance = sc.nextDouble();
 
-                    bank.createAccount(accountNumber, accountHolder, balance);
+                    System.out.print("Create 4-digit PIN: ");
+                    int pin = sc.nextInt();
+
+                    bank.createAccount(accountNumber,accountHolder, balance,pin);
 
                     break;
 
@@ -56,15 +60,17 @@ public class Main {
                     break;
 
                 case 3:
-
                     System.out.print("Enter Account Number: ");
-                    int withdrawAcc = sc.nextInt();
+                    accountNumber = sc.nextInt();
 
-                    System.out.print("Enter Amount to Withdraw: ");
-                    double withdrawAmount = sc.nextDouble();
+                    System.out.print("Enter PIN: ");
+                    pin = sc.nextInt();
 
-                    bank.withdrawMoney(withdrawAcc, withdrawAmount);
-                    break;
+                    System.out.print("Enter Amount: ");
+                    amount = sc.nextDouble();
+
+                    bank.withdrawMoney(accountNumber, pin, amount);
+                    break;   
 
                 case 4:
                     System.out.println("Enter sender account number: ");
@@ -73,10 +79,13 @@ public class Main {
                     System.out.println("Enter receiver account number: ");
                     int toAcc = sc.nextInt();
 
+                    System.out.println("Enter sender's pin: ");
+                    pin = sc.nextInt();
+
                     System.out.println("Enter amount to transfer: ");
                     double transferAmount = sc.nextDouble();
 
-                    bank.transferMoney(fromAcc , toAcc, transferAmount);
+                    bank.transferMoney(fromAcc , pin,toAcc, transferAmount);
                     break;
 
 
@@ -99,7 +108,10 @@ public class Main {
                     System.out.print("Enter Account Number to Delete: ");
                     int deleteAcc = sc.nextInt();
 
-                    bank.deleteAccount(deleteAcc);
+                    System.out.print("Enter PIN: ");
+                    pin = sc.nextInt();
+
+                    bank.deleteAccount(deleteAcc,pin);
                     break;
 
                 

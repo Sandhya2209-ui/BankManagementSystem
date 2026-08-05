@@ -5,11 +5,16 @@ public class BankAccount {
     final private String accountHolder;
     private double balance;
     final private ArrayList<String> transactions;
+    final private int pin;
 
-    public BankAccount(int accountNumber, String accountHolder, double balance) {
+    public BankAccount(int accountNumber,
+                       String accountHolder,
+                       double balance,
+                       int pin) {
         this.accountNumber = accountNumber;
         this.accountHolder = accountHolder;
         this.balance = balance;
+        this.pin = pin;
         transactions = new ArrayList<>();
         transactions.add("Account created with balance ₹" + balance);
     }
@@ -26,6 +31,13 @@ public class BankAccount {
     public double getBalance() {
         return balance;
     }
+    public int getPin() {
+    return pin;
+    }
+
+    public boolean validatePin(int enteredPin) {
+    return pin == enteredPin;
+}
 
     public void deposit(double amount) {
     deposit(amount, true);
