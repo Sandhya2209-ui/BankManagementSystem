@@ -7,15 +7,18 @@ import java.util.ArrayList;
 
 public class BankSystem {
 
-    final private ArrayList<BankAccount> accounts;
+    // Stores all bank accounts
+    private final ArrayList<BankAccount> accounts;
+    // File used to store account information
     private static final String FILE_NAME = "accounts.txt";
 
+    // Constructor - initializes the account list and loads saved accounts
     public BankSystem() {
         accounts = new ArrayList<>();
         loadAccountsFromFile();
     }
 
-    // Create a new account
+    // Create a new bank account
     public void createAccount(int accountNumber, String accountHolder, double balance,int pin) {
 
     if (findAccount(accountNumber) != null) {
@@ -27,10 +30,10 @@ public class BankSystem {
     new BankAccount(accountNumber, accountHolder, balance, pin);
     accounts.add(account);
     saveAccountsToFile();
-System.out.println("Account created successfully!");
-}
+    System.out.println("Account created successfully!");
+    }
 
-    // Search account by account number
+    // Search for an account using the account number
     public BankAccount findAccount(int accountNumber) { 
 
         for (BankAccount account : accounts) {
@@ -45,8 +48,8 @@ System.out.println("Account created successfully!");
     }
 
 
-// Deposit money into an account
-public void depositMoney(int accountNumber, double amount) {
+    // Deposit money into an account
+    public void depositMoney(int accountNumber, double amount) {
 
     BankAccount account = findAccount(accountNumber);
 
@@ -57,23 +60,27 @@ public void depositMoney(int accountNumber, double amount) {
     }
 }
 
-public void withdrawMoney(int accountNumber,int pin, double amount) {
+    // Withdraws money after validating the PIN
+    public void withdrawMoney(int accountNumber,int pin, double amount) {
 
     BankAccount account = findAccount(accountNumber);
 
     if (account == null) {
     System.out.println("Account not found!");
     return;
-}
+    }
 
-if (!account.validatePin(pin)) {
+    if (!account.validatePin(pin)) {
     System.out.println("Invalid PIN!");
     return;
+    }
+    account.withdraw(amount);
+    saveAccountsToFile();
 }
-account.withdraw(amount);
-saveAccountsToFile();
-}
-public void transferMoney(int fromAccount,int pin,int toAccount,double amount){
+    
+
+    // Transfers money from one account to another
+    public void transferMoney(int fromAccount,int pin,int toAccount,double amount){
     BankAccount sender = findAccount(fromAccount);
     BankAccount receiver = findAccount(toAccount);
 
@@ -84,7 +91,7 @@ public void transferMoney(int fromAccount,int pin,int toAccount,double amount){
     if (!sender.validatePin(pin)) {
     System.out.println("Invalid PIN!");
     return;
-}
+    }
 
     if(amount <= 0) {
         System.out.println("Invalid transfer amount");
@@ -108,7 +115,8 @@ public void transferMoney(int fromAccount,int pin,int toAccount,double amount){
    System.out.println("Money transferred successfully!");
 }
 
-public void displayAllAccounts() {
+    // Displays details of all bank accounts
+    public void displayAllAccounts() {
     if(accounts.isEmpty()){
         System.out.println("No accounts found!");
         return;
@@ -121,8 +129,8 @@ public void displayAllAccounts() {
 }
 
 
-// Display account details
-public void displayAccount(int accountNumber) {
+    // Displays details of a specific account
+    public void displayAccount(int accountNumber) {
 
     BankAccount account = findAccount(accountNumber);
 
@@ -132,8 +140,9 @@ public void displayAccount(int accountNumber) {
         System.out.println("Account not found!");
     }
 }
-//Delete Account
-public void deleteAccount(int accountNumber,int pin){
+
+    // Deletes an account after PIN verification
+    public void deleteAccount(int accountNumber,int pin){
     BankAccount account = findAccount(accountNumber);
     if(account == null) {
         System.out.println("Account not found");
@@ -147,7 +156,9 @@ public void deleteAccount(int accountNumber,int pin){
     saveAccountsToFile();
     System.out.println("Account deleted successfully!");
 }
-public void viewTransactionHistory(int accountNumber) {
+
+    // Displays transaction history of an account
+    public void viewTransactionHistory(int accountNumber) {
 
     BankAccount account = findAccount(accountNumber);
 
@@ -158,7 +169,9 @@ public void viewTransactionHistory(int accountNumber) {
 
     account.displayTransactionHistory();
 }
-public void saveAccountsToFile() {
+
+    // Saves all account details to the file
+    public void saveAccountsToFile() {
 
     try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
 
@@ -180,7 +193,9 @@ public void saveAccountsToFile() {
         System.out.println("Error saving accounts: " + e.getMessage());
     }
 }
-private void loadAccountsFromFile() {
+
+    // Loads account details from the file when the program starts
+    private void loadAccountsFromFile() {
 
     try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
 
@@ -205,5 +220,4 @@ private void loadAccountsFromFile() {
         System.out.println("No existing accounts found.");
     }
 }
-
 }
