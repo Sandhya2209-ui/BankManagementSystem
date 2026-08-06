@@ -2,7 +2,6 @@
 
 A console-based **Bank Management System** developed using **Core Java**. This project demonstrates the implementation of Object-Oriented Programming (OOP), Collections, File Handling, Exception Handling, and basic banking operations with PIN-based authentication.
 
----
 
 ## ✨ Features
 
@@ -17,7 +16,6 @@ A console-based **Bank Management System** developed using **Core Java**. This p
 - Save account data to a file
 - Automatically load account data when the application starts
 
----
 
 ## 🛠 Technologies Used
 
@@ -28,7 +26,6 @@ A console-based **Bank Management System** developed using **Core Java**. This p
 - Exception Handling
 - Git & GitHub
 
----
 
 ## 📂 Project Structure
 
@@ -42,7 +39,6 @@ Bank-Management-System/
 └── README.md
 ```
 
----
 
 ## ▶️ How to Run
 
@@ -58,7 +54,6 @@ git clone <repository-url>
 
 4. Follow the menu displayed in the console.
 
----
 
 ## 📋 Menu
 
@@ -76,7 +71,6 @@ git clone <repository-url>
 9. Exit
 ```
 
----
 
 ## 📖 Concepts Implemented
 
@@ -90,7 +84,6 @@ git clone <repository-url>
 - Authentication using PIN
 - CRUD Operations
 
----
 
 ## 🧪 Sample Workflow
 
@@ -105,7 +98,6 @@ Create 4-digit PIN: 1234
 Account created successfully!
 ```
 
----
 
 ## 🚀 Future Enhancements
 
@@ -116,7 +108,6 @@ Account created successfully!
 - Secure PIN encryption
 - Admin login
 
----
 
 ## 👩‍💻 Author
 
